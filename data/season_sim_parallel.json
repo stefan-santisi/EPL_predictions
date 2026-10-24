@@ -1,0 +1,187 @@
+{
+  "n": 600,
+  "workers": 12,
+  "seconds": 6.6657541429995035,
+  "table": [
+    {
+      "Team": "Liverpool",
+      "xPts": 77.4,
+      "Pts_sd": 12.7,
+      "Title%": 29.67,
+      "Top4%": 72.0,
+      "Relegation%": 0.0,
+      "AvgPos": 3.62
+    },
+    {
+      "Team": "Arsenal",
+      "xPts": 75.3,
+      "Pts_sd": 12.6,
+      "Title%": 19.67,
+      "Top4%": 66.5,
+      "Relegation%": 0.17,
+      "AvgPos": 4.06
+    },
+    {
+      "Team": "Man City",
+      "xPts": 75.2,
+      "Pts_sd": 12.2,
+      "Title%": 22.67,
+      "Top4%": 66.0,
+      "Relegation%": 0.17,
+      "AvgPos": 3.99
+    },
+    {
+      "Team": "Chelsea",
+      "xPts": 64.6,
+      "Pts_sd": 14.7,
+      "Title%": 8.33,
+      "Top4%": 34.0,
+      "Relegation%": 1.5,
+      "AvgPos": 6.98
+    },
+    {
+      "Team": "Newcastle",
+      "xPts": 62.0,
+      "Pts_sd": 14.5,
+      "Title%": 4.5,
+      "Top4%": 28.5,
+      "Relegation%": 2.67,
+      "AvgPos": 7.58
+    },
+    {
+      "Team": "Aston Villa",
+      "xPts": 60.5,
+      "Pts_sd": 14.0,
+      "Title%": 3.5,
+      "Top4%": 23.5,
+      "Relegation%": 2.5,
+      "AvgPos": 8.11
+    },
+    {
+      "Team": "Crystal Palace",
+      "xPts": 56.2,
+      "Pts_sd": 13.6,
+      "Title%": 2.33,
+      "Top4%": 13.67,
+      "Relegation%": 4.0,
+      "AvgPos": 9.4
+    },
+    {
+      "Team": "Everton",
+      "xPts": 55.7,
+      "Pts_sd": 14.8,
+      "Title%": 2.67,
+      "Top4%": 15.67,
+      "Relegation%": 4.5,
+      "AvgPos": 9.72
+    },
+    {
+      "Team": "Nott'm Forest",
+      "xPts": 54.6,
+      "Pts_sd": 14.3,
+      "Title%": 1.67,
+      "Top4%": 14.5,
+      "Relegation%": 5.5,
+      "AvgPos": 9.88
+    },
+    {
+      "Team": "Brighton",
+      "xPts": 54.4,
+      "Pts_sd": 14.4,
+      "Title%": 1.0,
+      "Top4%": 15.17,
+      "Relegation%": 4.67,
+      "AvgPos": 10.04
+    },
+    {
+      "Team": "Bournemouth",
+      "xPts": 54.3,
+      "Pts_sd": 14.2,
+      "Title%": 1.17,
+      "Top4%": 14.17,
+      "Relegation%": 5.33,
+      "AvgPos": 9.97
+    },
+    {
+      "Team": "Brentford",
+      "xPts": 53.3,
+      "Pts_sd": 14.6,
+      "Title%": 1.17,
+      "Top4%": 12.5,
+      "Relegation%": 6.83,
+      "AvgPos": 10.29
+    },
+    {
+      "Team": "Fulham",
+      "xPts": 47.0,
+      "Pts_sd": 14.5,
+      "Title%": 0.33,
+      "Top4%": 6.67,
+      "Relegation%": 15.5,
+      "AvgPos": 12.34
+    },
+    {
+      "Team": "West Ham",
+      "xPts": 45.9,
+      "Pts_sd": 14.0,
+      "Title%": 0.83,
+      "Top4%": 5.5,
+      "Relegation%": 16.83,
+      "AvgPos": 12.63
+    },
+    {
+      "Team": "Man United",
+      "xPts": 42.8,
+      "Pts_sd": 13.8,
+      "Title%": 0.17,
+      "Top4%": 3.17,
+      "Relegation%": 20.33,
+      "AvgPos": 13.63
+    },
+    {
+      "Team": "Sunderland",
+      "xPts": 40.8,
+      "Pts_sd": 13.4,
+      "Title%": 0.0,
+      "Top4%": 2.67,
+      "Relegation%": 25.67,
+      "AvgPos": 14.2
+    },
+    {
+      "Team": "Wolves",
+      "xPts": 40.5,
+      "Pts_sd": 13.8,
+      "Title%": 0.17,
+      "Top4%": 2.67,
+      "Relegation%": 26.67,
+      "AvgPos": 14.19
+    },
+    {
+      "Team": "Tottenham",
+      "xPts": 40.4,
+      "Pts_sd": 14.6,
+      "Title%": 0.17,
+      "Top4%": 2.67,
+      "Relegation%": 28.67,
+      "AvgPos": 14.17
+    },
+    {
+      "Team": "Burnley",
+      "xPts": 29.8,
+      "Pts_sd": 11.6,
+      "Title%": 0.0,
+      "Top4%": 0.33,
+      "Relegation%": 57.33,
+      "AvgPos": 17.17
+    },
+    {
+      "Team": "Leeds",
+      "xPts": 25.8,
+      "Pts_sd": 10.6,
+      "Title%": 0.0,
+      "Top4%": 0.17,
+      "Relegation%": 71.17,
+      "AvgPos": 18.05
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+numpy
+pandas
+requests
+beautifulsoup4
+lxml
+tqdm
+python-dateutil
+scikit-learn
+joblib
+# Optional: xgboost (may require build tools); uncomment to install
+# xgboost
+matplotlib
+# Required by season_sim.py / 06-09 simulation scripts:
+xgboost
