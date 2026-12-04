@@ -1,0 +1,381 @@
+Season,MatchDate,Home,Away,HomeGoals,AwayGoals,Home_xG,Away_xG,Score
+2026-2027,2026-08-21,Arsenal,Coventry,3,0,1.88,0.2,3-0
+2026-2027,2026-08-22,Brentford,Tottenham,3,0,3.88,0.57,3-0
+2026-2027,2026-08-22,Everton,Crystal Palace,2,0,1.12,1.96,2-0
+2026-2027,2026-08-22,Hull,Man United,2,0,1.01,1.83,2-0
+2026-2027,2026-08-22,Ipswich,Sunderland,2,1,1.8,0.66,2-1
+2026-2027,2026-08-22,Nott'm Forest,Leeds,0,1,0.66,0.47,0-1
+2026-2027,2026-08-23,Brighton,Aston Villa,4,0,3.77,0.28,4-0
+2026-2027,2026-08-23,Man City,Bournemouth,2,1,2.36,0.63,2-1
+2026-2027,2026-08-23,Newcastle,Liverpool,2,2,1.57,2.98,2-2
+2026-2027,2026-08-24,Fulham,Chelsea,2,3,1.35,1.7,2-3
+2026-2027,2026-08-28,Crystal Palace,Man City,1,4,0.66,2.21,1-4
+2026-2027,2026-08-29,Bournemouth,Everton,1,1,2.15,1.84,1-1
+2026-2027,2026-08-29,Coventry,Hull,0,1,1.28,0.73,0-1
+2026-2027,2026-08-29,Liverpool,Nott'm Forest,2,2,1.75,2.3,2-2
+2026-2027,2026-08-29,Tottenham,Newcastle,0,2,1.04,0.75,0-2
+2026-2027,2026-08-30,Chelsea,Brighton,4,3,2.93,1.4,4-3
+2026-2027,2026-08-30,Leeds,Brentford,1,1,1.43,1.56,1-1
+2026-2027,2026-08-30,Man United,Ipswich,5,2,4.56,2.01,5-2
+2026-2027,2026-08-30,Sunderland,Fulham,1,0,2.02,0.95,1-0
+2026-2027,2026-08-31,Aston Villa,Arsenal,0,1,0.32,1.05,0-1
+2026-2027,2026-09-04,Ipswich,Liverpool,0,2,0.76,0.68,0-2
+2026-2027,2026-09-05,Brentford,Sunderland,1,1,1.2,1.71,1-1
+2026-2027,2026-09-05,Brighton,Leeds,1,1,2.2,2.5,1-1
+2026-2027,2026-09-05,Fulham,Crystal Palace,2,3,3.14,1.97,2-3
+2026-2027,2026-09-05,Hull,Aston Villa,0,0,0.57,1.93,0-0
+2026-2027,2026-09-05,Man City,Coventry,1,0,2.12,1.37,1-0
+2026-2027,2026-09-05,Newcastle,Bournemouth,2,2,0.71,1.37,2-2
+2026-2027,2026-09-05,Nott'm Forest,Tottenham,0,0,0.92,1.07,0-0
+2026-2027,2026-09-06,Arsenal,Chelsea,2,1,2.05,0.39,2-1
+2026-2027,2026-09-06,Everton,Man United,2,2,1.01,0.69,2-2
+2026-2027,2026-09-12,Aston Villa,Nott'm Forest,1,2,0.82,2.28,1-2
+2026-2027,2026-09-12,Bournemouth,Brentford,2,2,1.75,0.5,2-2
+2026-2027,2026-09-12,Chelsea,Hull,2,2,0.9,1.38,2-2
+2026-2027,2026-09-12,Crystal Palace,Ipswich,2,3,0.61,1.68,2-3
+2026-2027,2026-09-12,Liverpool,Fulham,0,0,1.28,0.68,0-0
+2026-2027,2026-09-12,Sunderland,Arsenal,0,2,1.8,1.88,0-2
+2026-2027,2026-09-12,Tottenham,Everton,0,0,0.69,1.11,0-0
+2026-2027,2026-09-13,Coventry,Brighton,0,5,1.34,2.8,0-5
+2026-2027,2026-09-13,Man United,Man City,0,1,1.0,1.1,0-1
+2026-2027,2026-09-14,Leeds,Newcastle,4,1,1.91,0.85,4-1
+2026-2027,2026-09-18,Brentford,Chelsea,3,0,2.65,0.85,3-0
+2026-2027,2026-09-19,Brighton,Arsenal,3,0,1.31,1.63,3-0
+2026-2027,2026-09-19,Everton,Ipswich,1,0,2.24,1.44,1-0
+2026-2027,2026-09-19,Newcastle,Hull,2,1,1.44,1.59,2-1
+2026-2027,2026-09-19,Nott'm Forest,Coventry,0,1,1.1,0.67,0-1
+2026-2027,2026-09-19,Tottenham,Aston Villa,2,3,1.56,1.16,2-3
+2026-2027,2026-09-20,Bournemouth,Liverpool,0,1,0.79,1.65,0-1
+2026-2027,2026-09-20,Fulham,Man United,1,1,1.62,1.6,1-1
+2026-2027,2026-09-20,Leeds,Crystal Palace,0,0,1.31,1.06,0-0
+2026-2027,2026-09-20,Man City,Sunderland,5,3,2.82,3.57,5-3
+2026-2027,2026-10-10,Arsenal,Leeds,2,1,2.33,0.62,2-1
+2026-2027,2026-10-10,Aston Villa,Brentford,2,2,2.28,1.06,2-2
+2026-2027,2026-10-10,Chelsea,Bournemouth,5,1,1.1,1.38,5-1
+2026-2027,2026-10-10,Ipswich,Fulham,2,1,1.15,1.81,2-1
+2026-2027,2026-10-10,Man United,Tottenham,1,1,0.8,1.62,1-1
+2026-2027,2026-10-10,Sunderland,Brighton,0,2,0.72,1.41,0-2
+2026-2027,2026-10-11,Crystal Palace,Nott'm Forest,3,1,2.41,3.34,3-1
+2026-2027,2026-10-11,Hull,Everton,2,2,1.33,1.68,2-2
+2026-2027,2026-10-11,Liverpool,Man City,0,3,0.94,1.29,0-3
+2026-2027,2026-10-12,Coventry,Newcastle,4,1,1.43,1.84,4-1
+2026-2027,2026-10-17,Brentford,Liverpool,1,2,0.88,1.64,1-2
+2026-2027,2026-10-17,Everton,Chelsea,0,2,0.43,1.47,0-2
+2026-2027,2026-10-17,Fulham,Hull,1,0,1.38,0.16,1-0
+2026-2027,2026-10-17,Man City,Ipswich,3,2,3.53,1.66,3-2
+2026-2027,2026-10-17,Newcastle,Aston Villa,0,1,0.99,1.57,0-1
+2026-2027,2026-10-18,Bournemouth,Sunderland,2,0,4.23,0.07,2-0
+2026-2027,2026-10-18,Brighton,Crystal Palace,5,0,2.0,0.77,5-0
+2026-2027,2026-10-18,Leeds,Man United,1,1,1.41,0.92,1-1
+2026-2027,2026-10-18,Nott'm Forest,Arsenal,0,1,0.9,1.14,0-1
+2026-2027,2026-10-19,Tottenham,Coventry,3,1,0.87,0.82,3-1
+2026-2027,2026-10-23,Ipswich,Nott'm Forest,1,1,0.46,2.31,1-1
+2026-2027,2026-10-24,Arsenal,Everton,2,0,1.96,0.63,2-0
+2026-2027,2026-10-24,Aston Villa,Man City,2,1,0.61,1.56,2-1
+2026-2027,2026-10-24,Chelsea,Tottenham,0,2,0.47,0.74,0-2
+2026-2027,2026-10-24,Coventry,Fulham,0,1,0.51,0.55,0-1
+2026-2027,2026-10-25,Crystal Palace,Newcastle,0,2,1.59,0.95,0-2
+2026-2027,2026-10-25,Hull,Brentford,1,1,1.57,1.74,1-1
+2026-2027,2026-10-25,Liverpool,Brighton,2,0,1.2,1.32,2-0
+2026-2027,2026-10-25,Man United,Bournemouth,0,3,1.17,2.15,0-3
+2026-2027,2026-10-25,Sunderland,Leeds,0,0,0.83,0.76,0-0
+2026-2027,2026-10-31,Aston Villa,Fulham,1,1,1.83,2.24,1-1
+2026-2027,2026-10-31,Bournemouth,Leeds,2,0,1.29,0.71,2-0
+2026-2027,2026-10-31,Brentford,Nott'm Forest,2,0,0.46,0.86,2-0
+2026-2027,2026-10-31,Chelsea,Man United,2,0,3.0,1.24,2-0
+2026-2027,2026-10-31,Coventry,Sunderland,3,1,0.69,1.82,3-1
+2026-2027,2026-10-31,Hull,Ipswich,2,2,0.78,1.06,2-2
+2026-2027,2026-10-31,Man City,Brighton,0,1,1.64,1.0,0-1
+2026-2027,2026-10-31,Tottenham,Crystal Palace,2,0,3.47,0.14,2-0
+2026-2027,2026-11-01,Liverpool,Arsenal,0,1,1.05,0.96,0-1
+2026-2027,2026-11-02,Newcastle,Everton,0,1,1.47,2.15,0-1
+2026-2027,2026-11-06,Everton,Coventry,3,1,1.43,1.21,3-1
+2026-2027,2026-11-07,Arsenal,Hull,1,0,1.26,0.36,1-0
+2026-2027,2026-11-07,Fulham,Newcastle,1,1,0.7,1.14,1-1
+2026-2027,2026-11-07,Leeds,Tottenham,1,0,1.96,0.72,1-0
+2026-2027,2026-11-07,Nott'm Forest,Man City,3,1,1.06,1.76,3-1
+2026-2027,2026-11-08,Brighton,Brentford,2,0,2.11,0.59,2-0
+2026-2027,2026-11-08,Crystal Palace,Liverpool,1,3,2.6,2.65,1-3
+2026-2027,2026-11-08,Ipswich,Bournemouth,1,2,1.26,2.23,1-2
+2026-2027,2026-11-08,Man United,Aston Villa,4,4,3.55,2.88,4-4
+2026-2027,2026-11-08,Sunderland,Chelsea,1,0,2.38,0.66,1-0
+2026-2027,2026-11-21,Aston Villa,Sunderland,0,0,1.03,0.25,0-0
+2026-2027,2026-11-21,Bournemouth,Nott'm Forest,2,0,2.89,1.99,2-0
+2026-2027,2026-11-21,Chelsea,Leeds,1,4,0.64,2.77,1-4
+2026-2027,2026-11-21,Coventry,Crystal Palace,3,2,2.06,1.73,3-2
+2026-2027,2026-11-21,Man City,Fulham,1,1,1.87,0.74,1-1
+2026-2027,2026-11-21,Newcastle,Arsenal,2,2,1.71,1.49,2-2
+2026-2027,2026-11-21,Tottenham,Ipswich,2,0,2.65,0.47,2-0
+2026-2027,2026-11-22,Hull,Brighton,2,0,1.83,2.23,2-0
+2026-2027,2026-11-22,Liverpool,Man United,4,0,4.35,0.65,4-0
+2026-2027,2026-11-23,Brentford,Everton,4,0,2.77,0.23,4-0
+2026-2027,2026-11-27,Nott'm Forest,Chelsea,3,2,1.36,1.19,3-2
+2026-2027,2026-11-28,Ipswich,Aston Villa,2,2,0.83,2.21,2-2
+2026-2027,2026-11-28,Leeds,Coventry,3,0,2.82,0.58,3-0
+2026-2027,2026-11-28,Man United,Brentford,0,4,2.39,2.43,0-4
+2026-2027,2026-11-29,Arsenal,Man City,2,2,1.92,1.1,2-2
+2026-2027,2026-11-29,Brighton,Newcastle,0,1,1.73,1.0,0-1
+2026-2027,2026-11-29,Crystal Palace,Hull,2,3,1.14,1.28,2-3
+2026-2027,2026-11-29,Everton,Liverpool,1,1,0.71,1.59,1-1
+2026-2027,2026-11-29,Fulham,Bournemouth,1,2,1.6,1.85,1-2
+2026-2027,2026-11-29,Sunderland,Tottenham,0,2,0.71,1.4,0-2
+2026-2027,2026-12-01,Coventry,Ipswich,2,0,2.12,1.09,2-0
+2026-2027,2026-12-02,Aston Villa,Everton,2,1,1.77,2.18,2-1
+2026-2027,2026-12-02,Bournemouth,Brighton,0,0,1.46,1.2,0-0
+2026-2027,2026-12-02,Brentford,Arsenal,1,1,1.41,2.9,1-1
+2026-2027,2026-12-02,Chelsea,Crystal Palace,2,1,1.83,1.18,2-1
+2026-2027,2026-12-02,Hull,Nott'm Forest,1,1,1.96,1.09,1-1
+2026-2027,2026-12-02,Liverpool,Sunderland,2,1,2.68,0.72,2-1
+2026-2027,2026-12-02,Man City,Leeds,2,0,1.03,0.49,2-0
+2026-2027,2026-12-02,Newcastle,Man United,2,1,1.97,1.4,2-1
+2026-2027,2026-12-03,Tottenham,Fulham,,,,,
+2026-2027,2026-12-05,Aston Villa,Crystal Palace,,,,,
+2026-2027,2026-12-05,Bournemouth,Hull,,,,,
+2026-2027,2026-12-05,Brentford,Man City,,,,,
+2026-2027,2026-12-05,Chelsea,Liverpool,,,,,
+2026-2027,2026-12-05,Leeds,Ipswich,,,,,
+2026-2027,2026-12-05,Man United,Coventry,,,,,
+2026-2027,2026-12-05,Nott'm Forest,Brighton,,,,,
+2026-2027,2026-12-06,Everton,Fulham,,,,,
+2026-2027,2026-12-06,Newcastle,Sunderland,,,,,
+2026-2027,2026-12-06,Tottenham,Arsenal,,,,,
+2026-2027,2026-12-12,Fulham,Brentford,,,,,
+2026-2027,2026-12-12,Ipswich,Newcastle,,,,,
+2026-2027,2026-12-12,Liverpool,Leeds,,,,,
+2026-2027,2026-12-12,Man City,Chelsea,,,,,
+2026-2027,2026-12-13,Arsenal,Bournemouth,,,,,
+2026-2027,2026-12-13,Brighton,Everton,,,,,
+2026-2027,2026-12-13,Coventry,Aston Villa,,,,,
+2026-2027,2026-12-13,Crystal Palace,Man United,,,,,
+2026-2027,2026-12-13,Sunderland,Nott'm Forest,,,,,
+2026-2027,2026-12-14,Hull,Tottenham,,,,,
+2026-2027,2026-12-19,Bournemouth,Coventry,,,,,
+2026-2027,2026-12-19,Brentford,Newcastle,,,,,
+2026-2027,2026-12-19,Leeds,Fulham,,,,,
+2026-2027,2026-12-19,Liverpool,Tottenham,,,,,
+2026-2027,2026-12-19,Man City,Hull,,,,,
+2026-2027,2026-12-20,Arsenal,Man United,,,,,
+2026-2027,2026-12-20,Brighton,Ipswich,,,,,
+2026-2027,2026-12-20,Nott'm Forest,Everton,,,,,
+2026-2027,2026-12-20,Sunderland,Crystal Palace,,,,,
+2026-2027,2026-12-21,Chelsea,Aston Villa,,,,,
+2026-2027,2026-12-26,Aston Villa,Leeds,,,,,
+2026-2027,2026-12-26,Everton,Sunderland,,,,,
+2026-2027,2026-12-26,Fulham,Brighton,,,,,
+2026-2027,2026-12-26,Hull,Liverpool,,,,,
+2026-2027,2026-12-26,Ipswich,Brentford,,,,,
+2026-2027,2026-12-26,Newcastle,Man City,,,,,
+2026-2027,2026-12-26,Tottenham,Bournemouth,,,,,
+2026-2027,2026-12-27,Coventry,Chelsea,,,,,
+2026-2027,2026-12-27,Crystal Palace,Arsenal,,,,,
+2026-2027,2026-12-27,Man United,Nott'm Forest,,,,,
+2026-2027,2026-12-29,Everton,Man City,,,,,
+2026-2027,2026-12-29,Hull,Leeds,,,,,
+2026-2027,2026-12-29,Tottenham,Brighton,,,,,
+2026-2027,2026-12-30,Aston Villa,Liverpool,,,,,
+2026-2027,2026-12-30,Coventry,Brentford,,,,,
+2026-2027,2026-12-30,Crystal Palace,Bournemouth,,,,,
+2026-2027,2026-12-30,Fulham,Arsenal,,,,,
+2026-2027,2026-12-30,Ipswich,Chelsea,,,,,
+2026-2027,2026-12-30,Man United,Sunderland,,,,,
+2026-2027,2026-12-30,Newcastle,Nott'm Forest,,,,,
+2026-2027,2027-01-01,Leeds,Everton,,,,,
+2026-2027,2027-01-02,Arsenal,Ipswich,,,,,
+2026-2027,2027-01-02,Bournemouth,Aston Villa,,,,,
+2026-2027,2027-01-02,Brentford,Crystal Palace,,,,,
+2026-2027,2027-01-02,Brighton,Man United,,,,,
+2026-2027,2027-01-02,Liverpool,Coventry,,,,,
+2026-2027,2027-01-02,Nott'm Forest,Fulham,,,,,
+2026-2027,2027-01-02,Sunderland,Hull,,,,,
+2026-2027,2027-01-03,Chelsea,Newcastle,,,,,
+2026-2027,2027-01-03,Man City,Tottenham,,,,,
+2026-2027,2027-01-05,Arsenal,Brentford,,,,,
+2026-2027,2027-01-05,Brighton,Bournemouth,,,,,
+2026-2027,2027-01-05,Everton,Aston Villa,,,,,
+2026-2027,2027-01-05,Nott'm Forest,Hull,,,,,
+2026-2027,2027-01-05,Sunderland,Liverpool,,,,,
+2026-2027,2027-01-06,Crystal Palace,Chelsea,,,,,
+2026-2027,2027-01-06,Fulham,Tottenham,,,,,
+2026-2027,2027-01-06,Ipswich,Coventry,,,,,
+2026-2027,2027-01-06,Leeds,Man City,,,,,
+2026-2027,2027-01-07,Man United,Newcastle,,,,,
+2026-2027,2027-01-16,Aston Villa,Man United,,,,,
+2026-2027,2027-01-16,Chelsea,Sunderland,,,,,
+2026-2027,2027-01-16,Coventry,Everton,,,,,
+2026-2027,2027-01-16,Hull,Arsenal,,,,,
+2026-2027,2027-01-16,Liverpool,Crystal Palace,,,,,
+2026-2027,2027-01-16,Man City,Nott'm Forest,,,,,
+2026-2027,2027-01-16,Newcastle,Fulham,,,,,
+2026-2027,2027-01-17,Bournemouth,Ipswich,,,,,
+2026-2027,2027-01-17,Tottenham,Leeds,,,,,
+2026-2027,2027-01-18,Brentford,Brighton,,,,,
+2026-2027,2027-01-23,Arsenal,Newcastle,,,,,
+2026-2027,2027-01-23,Brighton,Man City,,,,,
+2026-2027,2027-01-23,Fulham,Aston Villa,,,,,
+2026-2027,2027-01-23,Ipswich,Hull,,,,,
+2026-2027,2027-01-24,Crystal Palace,Tottenham,,,,,
+2026-2027,2027-01-24,Everton,Brentford,,,,,
+2026-2027,2027-01-24,Man United,Liverpool,,,,,
+2026-2027,2027-01-24,Nott'm Forest,Bournemouth,,,,,
+2026-2027,2027-01-24,Sunderland,Coventry,,,,,
+2026-2027,2027-01-25,Leeds,Chelsea,,,,,
+2026-2027,2027-01-30,Aston Villa,Ipswich,,,,,
+2026-2027,2027-01-30,Chelsea,Nott'm Forest,,,,,
+2026-2027,2027-01-30,Liverpool,Everton,,,,,
+2026-2027,2027-01-30,Newcastle,Brighton,,,,,
+2026-2027,2027-01-31,Bournemouth,Fulham,,,,,
+2026-2027,2027-01-31,Coventry,Leeds,,,,,
+2026-2027,2027-01-31,Hull,Crystal Palace,,,,,
+2026-2027,2027-01-31,Man City,Arsenal,,,,,
+2026-2027,2027-01-31,Tottenham,Sunderland,,,,,
+2026-2027,2027-02-01,Brentford,Man United,,,,,
+2026-2027,2027-02-06,Arsenal,Liverpool,,,,,
+2026-2027,2027-02-06,Brighton,Hull,,,,,
+2026-2027,2027-02-06,Crystal Palace,Coventry,,,,,
+2026-2027,2027-02-06,Everton,Newcastle,,,,,
+2026-2027,2027-02-06,Fulham,Man City,,,,,
+2026-2027,2027-02-06,Ipswich,Tottenham,,,,,
+2026-2027,2027-02-06,Leeds,Bournemouth,,,,,
+2026-2027,2027-02-06,Man United,Chelsea,,,,,
+2026-2027,2027-02-06,Nott'm Forest,Brentford,,,,,
+2026-2027,2027-02-06,Sunderland,Aston Villa,,,,,
+2026-2027,2027-02-10,Aston Villa,Bournemouth,,,,,
+2026-2027,2027-02-10,Coventry,Liverpool,,,,,
+2026-2027,2027-02-10,Crystal Palace,Brentford,,,,,
+2026-2027,2027-02-10,Everton,Leeds,,,,,
+2026-2027,2027-02-10,Fulham,Nott'm Forest,,,,,
+2026-2027,2027-02-10,Hull,Sunderland,,,,,
+2026-2027,2027-02-10,Ipswich,Arsenal,,,,,
+2026-2027,2027-02-10,Man United,Brighton,,,,,
+2026-2027,2027-02-10,Newcastle,Chelsea,,,,,
+2026-2027,2027-02-10,Tottenham,Man City,,,,,
+2026-2027,2027-02-20,Arsenal,Fulham,,,,,
+2026-2027,2027-02-20,Bournemouth,Crystal Palace,,,,,
+2026-2027,2027-02-20,Brentford,Coventry,,,,,
+2026-2027,2027-02-20,Brighton,Tottenham,,,,,
+2026-2027,2027-02-20,Chelsea,Ipswich,,,,,
+2026-2027,2027-02-20,Leeds,Aston Villa,,,,,
+2026-2027,2027-02-20,Liverpool,Hull,,,,,
+2026-2027,2027-02-20,Man City,Newcastle,,,,,
+2026-2027,2027-02-20,Nott'm Forest,Man United,,,,,
+2026-2027,2027-02-20,Sunderland,Everton,,,,,
+2026-2027,2027-02-27,Aston Villa,Chelsea,,,,,
+2026-2027,2027-02-27,Coventry,Bournemouth,,,,,
+2026-2027,2027-02-27,Crystal Palace,Sunderland,,,,,
+2026-2027,2027-02-27,Everton,Nott'm Forest,,,,,
+2026-2027,2027-02-27,Fulham,Leeds,,,,,
+2026-2027,2027-02-27,Hull,Man City,,,,,
+2026-2027,2027-02-27,Ipswich,Brighton,,,,,
+2026-2027,2027-02-27,Man United,Arsenal,,,,,
+2026-2027,2027-02-27,Newcastle,Brentford,,,,,
+2026-2027,2027-02-27,Tottenham,Liverpool,,,,,
+2026-2027,2027-03-03,Arsenal,Crystal Palace,,,,,
+2026-2027,2027-03-03,Bournemouth,Tottenham,,,,,
+2026-2027,2027-03-03,Brentford,Ipswich,,,,,
+2026-2027,2027-03-03,Brighton,Fulham,,,,,
+2026-2027,2027-03-03,Chelsea,Coventry,,,,,
+2026-2027,2027-03-03,Leeds,Hull,,,,,
+2026-2027,2027-03-03,Liverpool,Aston Villa,,,,,
+2026-2027,2027-03-03,Man City,Everton,,,,,
+2026-2027,2027-03-03,Nott'm Forest,Newcastle,,,,,
+2026-2027,2027-03-03,Sunderland,Man United,,,,,
+2026-2027,2027-03-13,Aston Villa,Hull,,,,,
+2026-2027,2027-03-13,Bournemouth,Newcastle,,,,,
+2026-2027,2027-03-13,Chelsea,Arsenal,,,,,
+2026-2027,2027-03-13,Coventry,Man City,,,,,
+2026-2027,2027-03-13,Crystal Palace,Fulham,,,,,
+2026-2027,2027-03-13,Leeds,Brighton,,,,,
+2026-2027,2027-03-13,Liverpool,Ipswich,,,,,
+2026-2027,2027-03-13,Man United,Everton,,,,,
+2026-2027,2027-03-13,Sunderland,Brentford,,,,,
+2026-2027,2027-03-13,Tottenham,Nott'm Forest,,,,,
+2026-2027,2027-03-20,Arsenal,Sunderland,,,,,
+2026-2027,2027-03-20,Brentford,Bournemouth,,,,,
+2026-2027,2027-03-20,Brighton,Coventry,,,,,
+2026-2027,2027-03-20,Everton,Tottenham,,,,,
+2026-2027,2027-03-20,Fulham,Liverpool,,,,,
+2026-2027,2027-03-20,Hull,Chelsea,,,,,
+2026-2027,2027-03-20,Ipswich,Crystal Palace,,,,,
+2026-2027,2027-03-20,Man City,Man United,,,,,
+2026-2027,2027-03-20,Newcastle,Leeds,,,,,
+2026-2027,2027-03-20,Nott'm Forest,Aston Villa,,,,,
+2026-2027,2027-04-10,Aston Villa,Brighton,,,,,
+2026-2027,2027-04-10,Bournemouth,Man City,,,,,
+2026-2027,2027-04-10,Chelsea,Fulham,,,,,
+2026-2027,2027-04-10,Coventry,Arsenal,,,,,
+2026-2027,2027-04-10,Crystal Palace,Everton,,,,,
+2026-2027,2027-04-10,Leeds,Nott'm Forest,,,,,
+2026-2027,2027-04-10,Liverpool,Newcastle,,,,,
+2026-2027,2027-04-10,Man United,Hull,,,,,
+2026-2027,2027-04-10,Sunderland,Ipswich,,,,,
+2026-2027,2027-04-10,Tottenham,Brentford,,,,,
+2026-2027,2027-04-17,Arsenal,Aston Villa,,,,,
+2026-2027,2027-04-17,Brentford,Leeds,,,,,
+2026-2027,2027-04-17,Brighton,Chelsea,,,,,
+2026-2027,2027-04-17,Everton,Bournemouth,,,,,
+2026-2027,2027-04-17,Fulham,Sunderland,,,,,
+2026-2027,2027-04-17,Hull,Coventry,,,,,
+2026-2027,2027-04-17,Ipswich,Man United,,,,,
+2026-2027,2027-04-17,Man City,Crystal Palace,,,,,
+2026-2027,2027-04-17,Newcastle,Tottenham,,,,,
+2026-2027,2027-04-17,Nott'm Forest,Liverpool,,,,,
+2026-2027,2027-04-24,Aston Villa,Coventry,,,,,
+2026-2027,2027-04-24,Bournemouth,Arsenal,,,,,
+2026-2027,2027-04-24,Brentford,Fulham,,,,,
+2026-2027,2027-04-24,Chelsea,Man City,,,,,
+2026-2027,2027-04-24,Everton,Brighton,,,,,
+2026-2027,2027-04-24,Leeds,Liverpool,,,,,
+2026-2027,2027-04-24,Man United,Crystal Palace,,,,,
+2026-2027,2027-04-24,Newcastle,Ipswich,,,,,
+2026-2027,2027-04-24,Nott'm Forest,Sunderland,,,,,
+2026-2027,2027-04-24,Tottenham,Hull,,,,,
+2026-2027,2027-05-01,Arsenal,Tottenham,,,,,
+2026-2027,2027-05-01,Brighton,Nott'm Forest,,,,,
+2026-2027,2027-05-01,Coventry,Man United,,,,,
+2026-2027,2027-05-01,Crystal Palace,Aston Villa,,,,,
+2026-2027,2027-05-01,Fulham,Everton,,,,,
+2026-2027,2027-05-01,Hull,Bournemouth,,,,,
+2026-2027,2027-05-01,Ipswich,Leeds,,,,,
+2026-2027,2027-05-01,Liverpool,Chelsea,,,,,
+2026-2027,2027-05-01,Man City,Brentford,,,,,
+2026-2027,2027-05-01,Sunderland,Newcastle,,,,,
+2026-2027,2027-05-08,Bournemouth,Man United,,,,,
+2026-2027,2027-05-08,Brentford,Aston Villa,,,,,
+2026-2027,2027-05-08,Brighton,Sunderland,,,,,
+2026-2027,2027-05-08,Everton,Hull,,,,,
+2026-2027,2027-05-08,Fulham,Ipswich,,,,,
+2026-2027,2027-05-08,Leeds,Arsenal,,,,,
+2026-2027,2027-05-08,Man City,Liverpool,,,,,
+2026-2027,2027-05-08,Newcastle,Coventry,,,,,
+2026-2027,2027-05-08,Nott'm Forest,Crystal Palace,,,,,
+2026-2027,2027-05-08,Tottenham,Chelsea,,,,,
+2026-2027,2027-05-15,Arsenal,Nott'm Forest,,,,,
+2026-2027,2027-05-15,Aston Villa,Newcastle,,,,,
+2026-2027,2027-05-15,Chelsea,Everton,,,,,
+2026-2027,2027-05-15,Coventry,Tottenham,,,,,
+2026-2027,2027-05-15,Crystal Palace,Brighton,,,,,
+2026-2027,2027-05-15,Hull,Fulham,,,,,
+2026-2027,2027-05-15,Ipswich,Man City,,,,,
+2026-2027,2027-05-15,Liverpool,Brentford,,,,,
+2026-2027,2027-05-15,Man United,Leeds,,,,,
+2026-2027,2027-05-15,Sunderland,Bournemouth,,,,,
+2026-2027,2027-05-23,Bournemouth,Chelsea,,,,,
+2026-2027,2027-05-23,Brentford,Hull,,,,,
+2026-2027,2027-05-23,Brighton,Liverpool,,,,,
+2026-2027,2027-05-23,Everton,Arsenal,,,,,
+2026-2027,2027-05-23,Fulham,Coventry,,,,,
+2026-2027,2027-05-23,Leeds,Sunderland,,,,,
+2026-2027,2027-05-23,Man City,Aston Villa,,,,,
+2026-2027,2027-05-23,Newcastle,Crystal Palace,,,,,
+2026-2027,2027-05-23,Nott'm Forest,Ipswich,,,,,
+2026-2027,2027-05-23,Tottenham,Man United,,,,,
+2026-2027,2027-05-30,Arsenal,Brighton,,,,,
+2026-2027,2027-05-30,Aston Villa,Tottenham,,,,,
+2026-2027,2027-05-30,Chelsea,Brentford,,,,,
+2026-2027,2027-05-30,Coventry,Nott'm Forest,,,,,
+2026-2027,2027-05-30,Crystal Palace,Leeds,,,,,
+2026-2027,2027-05-30,Hull,Newcastle,,,,,
+2026-2027,2027-05-30,Ipswich,Everton,,,,,
+2026-2027,2027-05-30,Liverpool,Bournemouth,,,,,
+2026-2027,2027-05-30,Man United,Fulham,,,,,
+2026-2027,2027-05-30,Sunderland,Man City,,,,,

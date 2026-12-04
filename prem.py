@@ -12,8 +12,10 @@ import time
 import random
 import argparse
 import warnings
+import json
 import numpy as np
 import pandas as pd
+import urllib.request
 from tqdm import tqdm
 from pathlib import Path
 from datetime import date, timedelta
@@ -86,6 +88,48 @@ def scrape_season(season):
 
     keep = ["Season", "MatchDate", "Home", "Away", "HomeGoals", "AwayGoals", "Home_xG", "Away_xG", "Score"]
     return df[[c for c in keep if c in df.columns]].sort_values(["MatchDate", "Home", "Away"]).reset_index(drop=True)
+
+
+# football-data.co.uk only lists played matches. The full schedule (with kick-off
+# times and results so far) comes from fixturedownload.com, keyed by start year.
+FIXTURE_FEED = "https://fixturedownload.com/feed/json/epl-{year}"
+FEED_TEAM_NAMES = {"Man Utd": "Man United", "Spurs": "Tottenham"}   # -> football-data.co.uk names
+
+
+def scrape_fixture_list(season: str) -> pd.DataFrame:
+    """Full season schedule: Season, MatchDate (UK local date), Home, Away."""
+    url = FIXTURE_FEED.format(year=season.split("-")[0])
+    try:
+        # The feed refuses urllib's default User-Agent
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (sportspred)"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            feed = pd.DataFrame(json.load(r))
+    except Exception as e:
+        raise RuntimeError(f"Failed to fetch {url}: {e}")
+    kickoff = pd.to_datetime(feed["DateUtc"], utc=True).dt.tz_convert("Europe/London")
+    return pd.DataFrame({
+        "Season": season,
+        "MatchDate": kickoff.dt.date,
+        "Home": feed["HomeTeam"].replace(FEED_TEAM_NAMES),
+        "Away": feed["AwayTeam"].replace(FEED_TEAM_NAMES),
+    })
+
+
+def add_unplayed_fixtures(played: pd.DataFrame, season: str) -> pd.DataFrame:
+    """Append the season's not-yet-played fixtures (blank scores) to its played matches.
+    A fixture counts as played if that home/away pairing is already in `played`."""
+    sched = scrape_fixture_list(season)
+    unknown = set(sched[["Home", "Away"]].values.ravel()) - set(played[["Home", "Away"]].values.ravel())
+    if len(played) and unknown:
+        raise RuntimeError(f"Fixture-feed team names not in results data: {sorted(unknown)}; "
+                           "extend FEED_TEAM_NAMES")
+    done = set(zip(played["Home"], played["Away"]))
+    todo = sched[[(h, a) not in done for h, a in zip(sched["Home"], sched["Away"])]].copy()
+    if len(played) + len(todo) != len(sched):
+        raise RuntimeError(f"{season}: {len(played)} played + {len(todo)} unplayed != {len(sched)} scheduled")
+    todo["Score"] = ""
+    out = pd.concat([played, todo], ignore_index=True)
+    return out.sort_values(["MatchDate", "Home", "Away"]).reset_index(drop=True)
 
 
 def scrape_many(seasons, try_next=True):
@@ -293,7 +337,8 @@ def scrape_and_save(seasons, outdir, force=False):
 
 
 def load_and_engineer(csv_path, roll_n=5, elo_base=1500.0, elo_k=20.0, elo_ha=60.0, elo_carry=True, elo_carry_w=0.75):
-    df = pd.read_csv(csv_path)
+    """csv_path: a fixtures CSV, or an already-loaded fixtures DataFrame."""
+    df = csv_path.copy() if isinstance(csv_path, pd.DataFrame) else pd.read_csv(csv_path)
     df["MatchDate"] = pd.to_datetime(df["MatchDate"])
 
     df = compute_elo_features(
