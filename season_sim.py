@@ -1,11 +1,16 @@
 """
 Monte Carlo season simulator (shared engine)
-  Replays a held-out season many times. Each simulated match draws H/D/A from
-  the trained model, then a scoreline from the historical scorelines for that
+  Plays out a season many times. Each simulated match draws H/D/A from the
+  trained model, then a scoreline from the historical scorelines for that
   outcome; ELO and rolling form are updated along every simulated path, so
   later fixtures depend on earlier simulated results.
 
-  prepare_state()  -> train model on pre-holdout seasons, cache model + state
+  A scenario names what is simulated:
+    "2025-2026"      the whole season from its first match (pre-season odds)
+    "2026-2027@now"  only the fixtures still to play; results so far are kept, and
+                     the model, ELO and form use every match played up to now
+
+  prepare_state()  -> train the model on matches before the simulated ones, cache model + state
   init_worker()    -> load cached model/state into this process (once)
   simulate_batch() -> run n replays, return mergeable per-team tallies
 """
@@ -29,9 +34,27 @@ MODEL_PATH = DATA_DIR / "sim_model.json"
 STATE_PATH = DATA_DIR / "sim_state.pkl"
 
 HOLDOUT = "2025-2026"
+CURRENT = "2026-2027"
+
 ROLL_N = 5
 ELO_BASE, ELO_K, ELO_HA, ELO_CARRY_W = 1500.0, 20.0, 60.0, 0.75
-FORM_COLS = ["GF", "GA", "Points"]   # xG is absent from the source data, so it is never simulated
+FORM_COLS = ["GF", "GA", "Points"]   # xG only exists from 2026-27 on, so the model is trained without it
+
+
+def parse_scenario(scenario: str):
+    """'2026-2027@now' -> ('2026-2027', True); '2025-2026' -> ('2025-2026', False)."""
+    season, _, mode = scenario.partition("@")
+    if mode not in ("", "now"):
+        raise ValueError(f"Unknown scenario {scenario!r}: use '<season>' or '<season>@now'")
+    return season, mode == "now"
+
+
+def scenario_paths(scenario: str = HOLDOUT):
+    """Cached model + state for a scenario; the original holdout keeps its original file names."""
+    if scenario == HOLDOUT:
+        return MODEL_PATH, STATE_PATH
+    tag = scenario.replace("@", "_")
+    return DATA_DIR / f"sim_model_{tag}.json", DATA_DIR / f"sim_state_{tag}.pkl"
 
 
 # ======== PREPARATION (run once, cached to disk) ========
@@ -51,36 +74,79 @@ def _final_elo(history: pd.DataFrame) -> dict:
     return ratings
 
 
-def prepare_state(csv_path=DATA_DIR / "pl_fixtures_all.csv", force=False):
-    """Train the match model on pre-holdout seasons and cache everything the
-    simulator needs. Deterministic, so every worker sees identical state."""
-    if MODEL_PATH.exists() and STATE_PATH.exists() and not force:
-        return
+def _match_key(df: pd.DataFrame) -> pd.Series:
+    return df["Season"] + "|" + df["MatchDate"].astype(str) + "|" + df["Home"] + "|" + df["Away"]
+
+
+def _season_table(m: pd.DataFrame) -> pd.DataFrame:
+    """League table (Pts, GF, GA, GD; sorted) from played matches with Home/Away/HomeGoals/AwayGoals."""
+    rows = []
+    for side, other in (("Home", "Away"), ("Away", "Home")):
+        gfc, gac = f"{side}Goals", f"{other}Goals"
+        rows.append(pd.DataFrame({
+            "Team": m[side], "P": 1, "GF": m[gfc].astype(int), "GA": m[gac].astype(int),
+            "Pts": np.where(m[gfc] > m[gac], 3, np.where(m[gfc] == m[gac], 1, 0)),
+        }))
+    t = pd.concat(rows).groupby("Team").sum()
+    t["GD"] = t["GF"] - t["GA"]
+    return t.sort_values(["Pts", "GD", "GF"], ascending=False)
+
+
+def prepare_state(scenario=HOLDOUT, csv_path=DATA_DIR / "pl_fixtures_all.csv", force=False):
+    """Train the match model on every match before the simulated ones and cache
+    everything the simulator needs. Deterministic, so every worker sees identical
+    state. Rebuilt automatically when the scenario's played matches change."""
+    season, in_progress = parse_scenario(scenario)
+    model_path, state_path = scenario_paths(scenario)
 
     df = pd.read_csv(csv_path)
     df["MatchDate"] = pd.to_datetime(df["MatchDate"])
-    history = df[df["Season"] < HOLDOUT].sort_values(["MatchDate", "Home", "Away"]).reset_index(drop=True)
-    fixtures = df[df["Season"] == HOLDOUT].sort_values(["MatchDate", "Home", "Away"]).reset_index(drop=True)
+    # The model is xG-free: only the newest season has xG, too little to train on
+    df[["Home_xG", "Away_xG"]] = np.nan
+    played = df["HomeGoals"].notna() & df["AwayGoals"].notna()
+    this = df["Season"] == season
+    if not this.any():
+        raise ValueError(f"No {season} matches in {csv_path}")
 
-    # Model: same features/hyperparameters as prem.py, trained without the holdout season
-    train_df, _ = prem.load_and_engineer(csv_path, roll_n=ROLL_N)
-    model = prem.fit_final(train_df[train_df["Season"] < HOLDOUT], roll_n=ROLL_N)
-    model.save_model(MODEL_PATH)
+    known = (df["Season"] < season) | (this & played & in_progress)
+    history = df[known].sort_values(["MatchDate", "Home", "Away"]).reset_index(drop=True)
+    fixtures = df[this & ~known].sort_values(["MatchDate", "Home", "Away"]).reset_index(drop=True)
+    if fixtures.empty:
+        raise ValueError(f"{scenario}: no fixtures left to simulate")
+    if not history.loc[history["Season"] < season, "HomeGoals"].notna().all():
+        raise ValueError(f"{scenario}: an earlier season has unplayed matches")
+    actual = df.loc[this & played, ["MatchDate", "Home", "Away", "HomeGoals", "AwayGoals"]].reset_index(drop=True)
 
-    # Holdout features as prem.py builds them; columns we never simulate (rest days, xG) are kept as-is
-    full = train_df.copy()
-    full["_key"] = full["Season"] + "|" + full["MatchDate"].astype(str) + "|" + full["Home"] + "|" + full["Away"]
-    fixtures["_key"] = fixtures["Season"] + "|" + fixtures["MatchDate"].astype(str) + "|" + fixtures["Home"] + "|" + fixtures["Away"]
-    hold = full.set_index("_key").loc[fixtures["_key"]]
+    signature = (scenario, len(history), str(history["MatchDate"].max()), len(fixtures))
+    if model_path.exists() and state_path.exists() and not force:
+        with open(state_path, "rb") as f:
+            if pickle.load(f).get("signature") == signature:
+                return
+
+    # Model: same features/hyperparameters as prem.py, trained only on matches before the simulated ones
+    train_df, future_df = prem.load_and_engineer(df, roll_n=ROLL_N)
+    model = prem.fit_final(train_df[_match_key(train_df).isin(set(_match_key(history)))], roll_n=ROLL_N)
+    model.save_model(model_path)
+
+    # Fixture features as prem.py builds them; columns we never simulate (rest days) are kept as-is
+    full = pd.concat([train_df, future_df], ignore_index=True)
+    hold = full.set_index(_match_key(full)).loc[_match_key(fixtures)]
     X_hold = prem.build_feature_matrix(hold.reset_index(drop=True), n=ROLL_N)
 
     teams = sorted(pd.unique(fixtures[["Home", "Away"]].values.ravel("K")))
     tidx = {t: i for i, t in enumerate(teams)}
 
-    # Season-start ELO with prem.py's carryover rule
+    # Starting ELO: current ratings mid-season, else season-start ratings with prem.py's carryover rule
     last = _final_elo(history)
-    elo0 = np.array([ELO_CARRY_W * last[t] + (1 - ELO_CARRY_W) * ELO_BASE if t in last else ELO_BASE
-                     for t in teams])
+    if in_progress:
+        elo0 = np.array([last.get(t, ELO_BASE) for t in teams])
+    else:
+        elo0 = np.array([ELO_CARRY_W * last[t] + (1 - ELO_CARRY_W) * ELO_BASE if t in last else ELO_BASE
+                         for t in teams])
+
+    # Table so far (all zeros when simulating from the first match)
+    table0 = _season_table(actual).reindex(teams).fillna(0) if in_progress and len(actual) else \
+        pd.DataFrame(0, index=teams, columns=["Pts", "GF", "GA"])
 
     # Rolling-form buffers: last ROLL_N results per team (form carries across seasons in prem.py)
     long_hist = prem.build_long_team_rows(history)
@@ -118,9 +184,15 @@ def prepare_state(csv_path=DATA_DIR / "pl_fixtures_all.csv", force=False):
         "count0": count0,
         "form_fill": form_fill,
         "scorelines": scorelines,
-        "actual": fixtures[["Home", "Away", "HomeGoals", "AwayGoals"]].copy(),
+        "pts0": table0["Pts"].to_numpy(np.int64),
+        "gf0": table0["GF"].to_numpy(np.int64),
+        "ga0": table0["GA"].to_numpy(np.int64),
+        "actual": actual,                       # the season's played matches (all of them, once it's over)
+        "fixtures": fixtures[["MatchDate", "Home", "Away"]].copy(),
+        "scenario": scenario,
+        "signature": signature,
     }
-    with open(STATE_PATH, "wb") as f:
+    with open(state_path, "wb") as f:
         pickle.dump(state, f)
 
 
@@ -129,16 +201,18 @@ _booster = None
 _state = None
 
 
-def init_worker():
+def init_worker(scenario=HOLDOUT):
     """Load model + state once per process. Each worker predicts single-threaded,
     so N workers use N cores and the 1-worker baseline uses exactly one."""
     global _booster, _state
+    model_path, state_path = scenario_paths(scenario)
     model = XGBClassifier()
-    model.load_model(MODEL_PATH)
+    model.load_model(model_path)
     _booster = model.get_booster()
     _booster.set_param({"nthread": 1})
-    with open(STATE_PATH, "rb") as f:
+    with open(state_path, "rb") as f:
         _state = pickle.load(f)
+    _state.setdefault("scenario", scenario)
 
 
 # ======== SIMULATION ========
@@ -151,11 +225,11 @@ def _form_means(form, count, fill):
     return means
 
 
-def simulate_batch(n_simulations: int, seed: int) -> dict:
-    """Runs n_simulations replays of the held-out season and returns per-team
+def simulate_batch(n_simulations: int, seed: int, scenario=HOLDOUT) -> dict:
+    """Runs n_simulations replays of the scenario's fixtures and returns per-team
     point totals / champion counts for just this batch."""
-    if _state is None:
-        init_worker()
+    if _state is None or _state["scenario"] != scenario:
+        init_worker(scenario)
     s = _state
     rng = np.random.default_rng(seed)
     n, T = n_simulations, len(s["teams"])
@@ -166,9 +240,10 @@ def simulate_batch(n_simulations: int, seed: int) -> dict:
     form = np.repeat(s["form0"][None].transpose(0, 1, 3, 2), n, axis=0)   # (n, T, C, ROLL_N)
     count = s["count0"].copy()
     slot = count % ROLL_N
-    pts = np.zeros((n, T), dtype=np.int64)
-    gf = np.zeros((n, T), dtype=np.int64)
-    ga = np.zeros((n, T), dtype=np.int64)
+    zeros = np.zeros(T, dtype=np.int64)   # states cached before mid-season support have no table so far
+    pts = np.repeat(s.get("pts0", zeros)[None, :], n, axis=0)
+    gf = np.repeat(s.get("gf0", zeros)[None, :], n, axis=0)
+    ga = np.repeat(s.get("ga0", zeros)[None, :], n, axis=0)
     sim_ix = np.arange(n)[:, None]
 
     for rnd in s["rounds"]:
@@ -255,16 +330,8 @@ def summarize(res: dict) -> pd.DataFrame:
     return df.sort_values(["xPts", "Title%"], ascending=False).reset_index(drop=True)
 
 
-def actual_table() -> pd.DataFrame:
-    with open(STATE_PATH, "rb") as f:
-        m = pickle.load(f)["actual"]
-    rows = []
-    for side, other in (("Home", "Away"), ("Away", "Home")):
-        gfc, gac = f"{side}Goals", f"{other}Goals"
-        rows.append(pd.DataFrame({
-            "Team": m[side], "GF": m[gfc], "GA": m[gac],
-            "Pts": np.where(m[gfc] > m[gac], 3, np.where(m[gfc] == m[gac], 1, 0)),
-        }))
-    t = pd.concat(rows).groupby("Team").sum()
-    t["GD"] = t["GF"] - t["GA"]
-    return t.sort_values(["Pts", "GD", "GF"], ascending=False)
+def actual_table(scenario=HOLDOUT) -> pd.DataFrame:
+    """The real table from the scenario season's played matches: final for a finished
+    season, the current standings for one in progress."""
+    with open(scenario_paths(scenario)[1], "rb") as f:
+        return _season_table(pickle.load(f)["actual"])
